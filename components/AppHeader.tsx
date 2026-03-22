@@ -58,6 +58,7 @@ export default function AppHeader() {
 const styles = StyleSheet.create({
   safeArea: {
     backgroundColor: "#f6339a",
+    height:100,
   },
   container: {
     height: 60,

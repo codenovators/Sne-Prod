@@ -21,7 +21,7 @@ export default function DrawerLayout() {
       />
 
       <Drawer.Screen
-        name="products"
+        name="product"
         options={{
           drawerLabel: "Products",
           title: "Products",

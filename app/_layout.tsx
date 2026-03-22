@@ -12,6 +12,7 @@ export default function RootLayout() {
           <StatusBar style="light" />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(drawer)" />
+            <Stack.Screen name="product/[id]" />
           </Stack>
         </CartProvider>
       </OrderProvider>

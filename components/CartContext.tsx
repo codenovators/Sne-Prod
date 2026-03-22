@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Platform } from "react-native";
 
 type CartItem = {
   id: string;
@@ -23,28 +22,28 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
 
-  // 🧱 LOAD CART (runs once)
   useEffect(() => {
     const loadCart = async () => {
       try {
         const data = await AsyncStorage.getItem("cart");
-        if (data) setCart(JSON.parse(data));
+        if (data) {
+          setCart(JSON.parse(data));
+        }
       } catch (e) {
-        console.log("Failed to load cart");
+        console.log("Failed to load cart:", e);
       }
     };
 
     loadCart();
   }, []);
 
-  /* 🧱 SAVE CART (runs on change) */
   useEffect(() => {
     const saveCart = async () => {
       try {
         await AsyncStorage.setItem("cart", JSON.stringify(cart));
       } catch (e) {
-  console.log("LOAD ERROR:", e);
-} 
+        console.log("Failed to save cart:", e);
+      }
     };
 
     saveCart();
@@ -57,12 +56,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existing) {
         return prev.map((item) =>
           item.id === newItem.id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + newItem.quantity }
             : item
         );
       }
 
-      return [...prev, { ...newItem, quantity: 1 }];
+      return [...prev, newItem];
     });
   };
 
@@ -73,9 +72,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const increaseQty = (id: string) => {
     setCart((prev) =>
       prev.map((item) =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
       )
     );
   };
@@ -84,9 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart((prev) =>
       prev
         .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
+          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
         )
         .filter((item) => item.quantity > 0)
     );
@@ -114,6 +109,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used inside CartProvider");
+  if (!context) {
+    throw new Error("useCart must be used inside CartProvider");
+  }
   return context;
 }
