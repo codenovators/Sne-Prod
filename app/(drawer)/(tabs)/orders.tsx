@@ -5,7 +5,7 @@ import {
   FlatList,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useOrders } from "../../components/OrderContext";
+import { useOrders } from "../../../components/OrderContext";
 
 export default function OrdersScreen() {
   const { orders } = useOrders();

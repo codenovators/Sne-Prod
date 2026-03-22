@@ -1,15 +1,11 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useCart } from "../../components/CartContext";
-
+import { useCart } from "../../../components/CartContext";
 
 export default function TabsLayout() {
   const { cart } = useCart();
 
-  const totalItems = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <Tabs
@@ -48,15 +44,16 @@ export default function TabsLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
-  name="profile"
-  options={{
-    title: "Profile",
-    tabBarIcon: ({ color, size }) => (
-      <Ionicons name="person" size={size} color={color} />
-    ),
-  }}
-/>
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person" size={size} color={color} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

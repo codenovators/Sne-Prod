@@ -7,26 +7,29 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useRouter, useNavigation } from "expo-router";
+import { DrawerActions } from "@react-navigation/native";
 import { useCart } from "./CartContext";
+
 export default function AppHeader() {
   const router = useRouter();
-
+  const navigation = useNavigation();
   const { cart } = useCart();
 
   const totalItems = cart.reduce(
     (total, item) => total + item.quantity,
     0
   );
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        {/* LEFT */}
-        <TouchableOpacity onPress={() => console.log("Menu")}>
+        <TouchableOpacity
+          onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+        >
           <Ionicons name="menu" size={26} color="#fff" />
         </TouchableOpacity>
 
-        {/* CENTER - SEARCH */}
         <View style={styles.searchBox}>
           <Ionicons name="location-outline" size={16} color="#555" />
           <TextInput
@@ -36,7 +39,6 @@ export default function AppHeader() {
           />
         </View>
 
-        {/* RIGHT */}
         <TouchableOpacity onPress={() => router.push("/cart")}>
           <View>
             <Ionicons name="cart" size={26} color="#fff" />
@@ -52,25 +54,20 @@ export default function AppHeader() {
     </SafeAreaView>
   );
 }
+
 const styles = StyleSheet.create({
   safeArea: {
     backgroundColor: "#f6339a",
-    height:100,
   },
   container: {
     height: 60,
     paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10, // 👈 helps spacing
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#fff",
+    gap: 10,
   },
   searchBox: {
-    flex: 1, // 👈 THIS is key (fills space)
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#fff",
@@ -82,9 +79,9 @@ const styles = StyleSheet.create({
     marginLeft: 6,
     flex: 1,
     fontSize: 15,
-    fontWeight:'500'
+    fontWeight: "500",
   },
-    badge: {
+  badge: {
     position: "absolute",
     right: -6,
     top: -4,

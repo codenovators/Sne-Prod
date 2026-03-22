@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useUser } from "../../components/UserContext";
+import { useUser } from "../../../components/UserContext";
 import { TextInput } from "react-native";
 import { useState } from "react";
 

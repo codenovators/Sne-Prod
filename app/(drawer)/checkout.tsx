@@ -7,11 +7,11 @@
   Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useCart } from "../components/CartContext";
+import { useCart } from "../../components/CartContext";
 import { useState } from "react";
-import { useOrders } from "../components/OrderContext";
+import { useOrders } from "../../components/OrderContext";
 import { useRouter } from "expo-router";
-import { useUser } from "../components/UserContext";
+import { useUser } from "../../components/UserContext";
 
 import { useEffect } from "react";
 

@@ -37,7 +37,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     loadCart();
   }, []);
 
-  /* 🧱 SAVE CART (runs on change)
+  /* 🧱 SAVE CART (runs on change) */
   useEffect(() => {
     const saveCart = async () => {
       try {
@@ -49,7 +49,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     saveCart();
   }, [cart]);
-*/
+
   const addToCart = (newItem: CartItem) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === newItem.id);

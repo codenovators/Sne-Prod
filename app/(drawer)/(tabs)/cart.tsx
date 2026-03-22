@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useCart } from "../../components/CartContext";
+import { useCart } from "../../../components/CartContext";
 import { useRouter } from "expo-router";
 
 export default function CartScreen() {
